@@ -1,0 +1,6 @@
+name = "dialogical"
+version = "0.1.0"
+defaultTargets = ["Dialogical"]
+
+[[lean_lib]]
+name = "Dialogical"
