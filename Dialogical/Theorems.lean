@@ -74,8 +74,12 @@ theorem defenceCount_eq_zero {p : Play} {j : Nat}
   induction p with
   | nil => rfl
   | cons m ms ih =>
-    simp only [List.any_cons, Bool.or_eq_false_iff] at h
-    simpa [List.filter_cons, h.1] using ih h.2
+    cases hm : m.defends j
+    · rw [List.any_cons, hm, Bool.false_or] at h
+      rw [List.filter_cons_of_neg (by simp [hm])]
+      exact ih h
+    · rw [List.any_cons, hm, Bool.true_or] at h
+      cases h
 
 -- every move legal under `SR1i` is legal under `SR1c`
 theorem legalMove_classical_of_intuitionistic {p : Play} {m : Move}

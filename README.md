@@ -1,7 +1,9 @@
 # dialogical
 
 Lean 4 exploration of dialogical logic with a propositional scope.
-We follow the basic framework described in section 5.1 of Rahman & Gallois (2024), "Dialogical Logic and Constructive Type Theory: New Explorations". We use core Lean only, without Mathlib, but with classical axioms in a few theorems.
+We follow the basic framework described in section 5.1 of Rahman & Gallois (2024), "Dialogical Logic and Constructive Type Theory: New Explorations".
+
+We use core Lean only, without Mathlib, and no proof uses `Classical.choice` (fully constructive).
 
 The particle rules, which give the local meaning of the logical constants, are defined on their own and never mention a player.
 The structural rules, which give global meaning, are defined on top of them.
@@ -163,12 +165,15 @@ def Wins (v : Variant) (X : Player) (p : Play) : Prop :=
 
 ### Examples (`Examples.lean`)
 
-- `A ∨ B → B ∧ A` (example play from paper): The play is legal and P wins, as in the paper. At move 4 (move 6 in paper), P cannot yet state `B`, because O has not stated it and doing so breaks the formal rule.
-- `A ∧ (A → B) → B`: P wins under `SR1i`.
-- `A ∨ ¬A`: in a particular play, P wins under `SR1c` but loses under `SR1i`.
-- `¬¬A → A`: the same pattern as `A ∨ ¬A`.
+1. `A ∨ B → B ∧ A` (example play from paper): The play is legal and P wins, as in the paper. At move 4 (move 6 in paper), P cannot yet state `B`, because O has not stated it and doing so breaks the formal rule.
+2. `A ∧ (A → B) → B`: P wins under `SR1i`. He asks O for both parts of her conjunction (which needs rank 2), grants `A` to O's implication, and answers with the `B` that O concedes.
+3. `A ∨ ¬A` (Law of Excluded Middle): in a particular play, P wins under `SR1c` but loses under `SR1i`.
+4. `¬¬A → A` (Double Negation Elimination): the same pattern as `A ∨ ¬A`.
+5. `(A → B) ∧ B → A` (Aristotle's fallacy of the consequent): P would like to conclude `A`, but O never stated it, so the move breaks the formal rule. P has no other legal move, and O wins under both `SR1i` and `SR1c`.
 
 We must mention that at this stage these results are about single plays. Proving validity or invalidity needs strategies which are planned later.
+
+No proof uses any classical axioms. This can be checked by running `lake build` which checks this via `Axioms.lean`.
 
 ## Design Choices
 
