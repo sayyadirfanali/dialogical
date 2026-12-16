@@ -99,7 +99,6 @@ theorem legalPlay_classical_of_intuitionistic {p : Play}
   fun i hi => legalMove_classical_of_intuitionistic (h i hi)
 
 -- `SR3`
-
 theorem wins_unique {v : Variant} {X : Player} {p : Play}
     (h : Wins v X p) :
     ¬ Wins v X.other p := by
